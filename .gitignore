@@ -3,5 +3,9 @@ __pycache__
 *.pyc
 .venv
 auricle
+auricle 1.0.1
 auricle_csv_backup
 fix_hemodynamic_units.py
+10kHz_auricle
+fft_10kHz_results
+fft_10kHz_auricle.py

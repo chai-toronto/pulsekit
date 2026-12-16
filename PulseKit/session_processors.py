@@ -84,7 +84,7 @@ class Session:
             records_dir / session_id,
         ]
 
-        # RECORDS commonly uses paths like ``HC_10_1/HC_10_1``. Support a
+        # RECORDS commonly uses paths like ``NCC_10_1/NCC_10_1``. Support a
         # record path supplied directly as the session ID as well.
         supplied = Path(session_id)
         if supplied.is_absolute():
@@ -113,7 +113,7 @@ class Session:
     def get_session_id(self, dir_) -> str:
         '''
         Get participant ID from directory name.
-        Handles formats like HC_33, HFC_33, and strips sub-session suffixes (e.g., HC_33_2 -> HC_33).
+        Handles formats like NCC_33, HFC_33, and strips sub-session suffixes (e.g., NCC_33_2 -> NCC_33).
         '''
         # Check if there are 2 or more underscores (e.g., HC_33_2 or HFC_45_3)
         if dir_.count('_') >= 2:
@@ -147,8 +147,8 @@ class Session:
 
         try:
             df = pd.read_csv(load_dir)
-            demo_tag = df['Participant'].astype(str).str.lower().str.replace("hfc", "").str.replace("hc", "").str.strip()
-            dir_tag = self.participant_id.lower().replace("hfc_", "").replace("hc_", "")
+            demo_tag = df['Participant'].astype(str).str.lower().str.replace("hfc", "").str.replace("ncc", "").str.strip()
+            dir_tag = self.participant_id.lower().replace("hfc_", "").replace("ncc_", "")
             match_mask = demo_tag == dir_tag
             participant_row = df[match_mask]
             
